@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Wholesale - ERP & CRM Operations Portal</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="light-theme">
+    <!-- APP CONTAINER -->
+    <div id="app" class="app-container hidden">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                <div class="logo-text">
+                    <span class="logo-main">ApexPortal</span>
+                    <span class="logo-sub">ERP & CRM</span>
+                </div>
+            </div>
+
+            <!-- USER INFO -->
+            <div class="user-profile-card">
+                <div class="user-avatar" id="user-avatar-char">A</div>
+                <div class="user-info">
+                    <h4 id="user-name">User Name</h4>
+                    <span class="badge" id="user-role-badge">Admin</span>
+                </div>
+            </div>
+
+            <!-- NAVIGATION -->
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-tab="dashboard">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                    Dashboard
+                </a>
+                <a href="#" class="nav-item" data-tab="crm">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    CRM (Customers)
+                </a>
+                <a href="#" class="nav-item" data-tab="products">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    Products & Stock
+                </a>
+                <a href="#" class="nav-item" data-tab="challans">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    Sales Challans
+                </a>
+                <a href="#" class="nav-item" data-tab="stock-logs">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    Stock Log
+                </a>
+            </nav>
+
+            <!-- SIDEBAR FOOTER -->
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary btn-block logout-btn" onclick="logout()">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    Logout / Switch Role
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="main-content">
+            <!-- TOP BAR -->
+            <header class="top-bar">
+                <div class="page-title-area">
+                    <h2 id="current-page-title">Dashboard</h2>
+                </div>
+                <div class="top-bar-actions">
+                    <!-- THEME TOGGLE -->
+                    <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Theme">
+                        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    </button>
+                    <!-- SYSTEM CLOCK -->
+                    <div class="system-time" id="system-time">12:57 PM</div>
+                </div>
+            </header>
+
+            <!-- TABS ROUTER -->
+            <div class="content-container">
+
+                <!-- 1. DASHBOARD TAB -->
+                <section id="tab-dashboard" class="tab-content">
+                    <div class="overview-grid">
+                        <div class="card stat-card">
+                            <div class="stat-icon bg-soft-blue">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-label">Total Customers</span>
+                                <h3 id="stat-total-customers">0</h3>
+                                <span class="stat-trend trend-up">CRM Active List</span>
+                            </div>
+                        </div>
+
+                        <div class="card stat-card">
+                            <div class="stat-icon bg-soft-green">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-label">Total Products</span>
+                                <h3 id="stat-total-products">0</h3>
+                                <span class="stat-trend" id="stat-stock-alert-count">0 Alerts</span>
+                            </div>
+                        </div>
+
+                        <div class="card stat-card">
+                            <div class="stat-icon bg-soft-orange">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-label">Confirmed Challans</span>
+                                <h3 id="stat-total-challans">0</h3>
+                                <span class="stat-trend trend-neutral" id="stat-pending-challans">0 Drafts</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NOTIFICATIONS & DANGER ALERTS -->
+                    <div class="dashboard-secondary-grid">
+                        <div class="card flex-grow">
+                            <div class="card-header">
+                                <h3>Low Stock Alert Warnings</h3>
+                                <span class="badge badge-danger" id="low-stock-alert-badge">0 Products</span>
+                            </div>
+                            <div class="alert-list-container" id="low-stock-alerts-list">
+                                <!-- Alert items dynamically rendered here -->
+                                <div class="empty-state">
+                                    <p>🎉 All products are above minimum stock quantities.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card w-md">
+                            <div class="card-header">
+                                <h3>Portal Overview & Roles</h3>
+                            </div>
+                            <div class="portal-help-box">
+                                <p>Welcome to the wholesale ERP dashboard. Here is what your active role can do:</p>
+                                <ul class="role-permission-checklist" id="role-permissions-list">
+                                    <!-- Dynamic checklist based on role -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 2. CRM TAB -->
+                <section id="tab-crm" class="tab-content hidden">
+                    <div class="table-action-header">
+                        <div class="search-box-container">
+                            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" id="crm-search-input" placeholder="Search Customer name, business name, or email..." oninput="renderCRMList()">
+                        </div>
+                        <div class="filter-actions">
+                            <select id="crm-status-filter" onchange="renderCRMList()" class="form-select">
+                                <option value="ALL">All Statuses</option>
+                                <option value="Lead">Lead</option>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                            <button class="btn btn-primary" onclick="openCustomerModal()" id="btn-add-customer">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                Add Customer
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card table-card">
+                        <table class="data-table" id="crm-table">
+                            <thead>
+                                <tr>
+                                    <th>Customer Details</th>
+                                    <th>Business Name</th>
+                                    <th>Contact Information</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                    <th>Next Follow-up</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="crm-table-body">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+
+                <!-- 3. PRODUCTS TAB -->
+                <section id="tab-products" class="tab-content hidden">
+                    <div class="table-action-header">
+                        <div class="search-box-container">
+                            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" id="product-search-input" placeholder="Search product name or SKU..." oninput="renderProductList()">
+                        </div>
+                        <div class="filter-actions">
+                            <select id="product-stock-filter" onchange="renderProductList()" class="form-select">
+                                <option value="ALL">All Stock Levels</option>
+                                <option value="LOW">Low Stock Alerts Only</option>
+                            </select>
+                            <button class="btn btn-primary" onclick="openProductModal()" id="btn-add-product">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                Add Product
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card table-card">
+                        <table class="data-table" id="product-table">
+                            <thead>
+                                <tr>
+                                    <th>Product Name</th>
+                                    <th>SKU/Code</th>
+                                    <th>Category</th>
+                                    <th>Unit Price</th>
+                                    <th>Current Stock</th>
+                                    <th>Warehouse Location</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="product-table-body">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+
+                <!-- 4. CHALLANS TAB -->
+                <section id="tab-challans" class="tab-content hidden">
+                    <div class="table-action-header">
+                        <div class="search-box-container">
+                            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" id="challan-search-input" placeholder="Search challan number or customer..." oninput="renderChallanList()">
+                        </div>
+                        <button class="btn btn-primary" onclick="openNewChallanPanel()" id="btn-create-challan">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            New Sales Challan
+                        </button>
+                    </div>
+
+                    <!-- CREATE NEW CHALLAN FORM PANEL (Toggled dynamically) -->
+                    <div id="challan-form-panel" class="card hidden mb-lg">
+                        <div class="card-header border-bottom">
+                            <h3>Create New Sales Challan</h3>
+                            <button class="close-btn-circle" onclick="closeNewChallanPanel()">&times;</button>
+                        </div>
+                        <div class="card-body">
+                            <form id="new-challan-form" onsubmit="saveChallan(event)">
+                                <div class="form-grid mb-md">
+                                    <div class="form-group">
+                                        <label for="challan-customer-select" class="required-label">Select Customer</label>
+                                        <select id="challan-customer-select" required class="form-control">
+                                            <!-- Dynamically filled with active customers -->
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Challan Number</label>
+                                        <input type="text" id="challan-num-preview" disabled class="form-control bg-soft-gray" value="CH-AUTO-GEN">
+                                    </div>
+                                </div>
+
+                                <div class="line-items-section mb-md">
+                                    <h4 class="mb-sm">Product Line Items</h4>
+                                    <div class="line-items-header">
+                                        <span class="col-product">Product</span>
+                                        <span class="col-price">Unit Price</span>
+                                        <span class="col-stock">Avail. Stock</span>
+                                        <span class="col-qty">Quantity</span>
+                                        <span class="col-total">Total Price</span>
+                                        <span class="col-actions"></span>
+                                    </div>
+                                    <div id="line-items-container">
+                                        <!-- Line item rows added here -->
+                                    </div>
+                                    <button type="button" class="btn btn-secondary btn-sm mt-sm" onclick="addChallanLineItem()">
+                                        + Add Item Row
+                                    </button>
+                                </div>
+
+                                <div class="form-summary-row border-top pt-md mb-md">
+                                    <div class="challan-total-display">
+                                        <span>Grand Total Quantity: <strong id="challan-grand-qty">0</strong></span>
+                                        <span class="ml-lg">Grand Total Price: <strong id="challan-grand-price">₹0.00</strong></span>
+                                    </div>
+                                </div>
+
+                                <div class="flex-end gap-md">
+                                    <button type="button" class="btn btn-secondary" onclick="closeNewChallanPanel()">Cancel</button>
+                                    <button type="submit" class="btn btn-warning" onclick="setChallanSubmitStatus('Draft')">Save as Draft</button>
+                                    <button type="submit" class="btn btn-success" onclick="setChallanSubmitStatus('Confirmed')">Confirm & Ship (Reduce Stock)</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- CHALLAN LISTING CARD -->
+                    <div class="card table-card">
+                        <table class="data-table" id="challans-table">
+                            <thead>
+                                <tr>
+                                    <th>Challan #</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Items Snapshot</th>
+                                    <th>Total Qty</th>
+                                    <th>Status</th>
+                                    <th>Created By</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="challans-table-body">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+
+                <!-- 5. STOCK LOGS TAB -->
+                <section id="tab-stock-logs" class="tab-content hidden">
+                    <div class="card table-card">
+                        <table class="data-table" id="stock-logs-table">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Product Details</th>
+                                    <th>Quantity Change</th>
+                                    <th>Movement Type</th>
+                                    <th>Reason / Reference</th>
+                                    <th>User</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stock-logs-table-body">
+                                <!-- Dynamic logs -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" class="login-screen-wrapper">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo-box">
+                    <svg class="logo-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <h2>Apex Wholesale</h2>
+                <p>ERP & CRM Operations Management Portal</p>
+            </div>
+
+            <!-- ROLE SELECTOR / TEST CREDENTIALS -->
+            <div class="role-selector-section">
+                <label>Select a Role to Login Immediately:</label>
+                <div class="role-grid">
+                    <button class="role-login-btn" onclick="loginWithRole('Admin')">
+                        <span class="role-icon">🛡️</span>
+                        <span class="role-title">Admin</span>
+                        <span class="role-desc">Full Control</span>
+                    </button>
+                    <button class="role-login-btn" onclick="loginWithRole('Sales')">
+                        <span class="role-icon">💼</span>
+                        <span class="role-title">Sales</span>
+                        <span class="role-desc">CRM & Challans</span>
+                    </button>
+                    <button class="role-login-btn" onclick="loginWithRole('Warehouse')">
+                        <span class="role-icon">📦</span>
+                        <span class="role-title">Warehouse</span>
+                        <span class="role-desc">Stock & Products</span>
+                    </button>
+                    <button class="role-login-btn" onclick="loginWithRole('Accounts')">
+                        <span class="role-icon">📊</span>
+                        <span class="role-title">Accounts</span>
+                        <span class="role-desc">Audit & Invoices</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="login-divider">
+                <span>OR SIGN IN WITH CREDENTIALS</span>
+            </div>
+
+            <!-- REGULAR LOGIN FORM -->
+            <form onsubmit="handleManualLogin(event)">
+                <div class="form-group mb-sm">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" class="form-control" placeholder="admin, sales, warehouse, accounts" required>
+                </div>
+                <div class="form-group mb-md">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg">Secure Login</button>
+            </form>
+            
+            <div class="login-footer">
+                <p>Default credentials match the usernames (e.g. username <strong>admin</strong> / password <strong>admin</strong>)</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MODALS SECTION -->
+
+    <!-- CUSTOMER ADD/EDIT MODAL -->
+    <div id="customer-modal" class="modal-overlay hidden">
+        <div class="modal-content modal-md">
+            <div class="modal-header">
+                <h3 id="customer-modal-title">Add Customer</h3>
+                <button class="close-btn" onclick="closeCustomerModal()">&times;</button>
+            </div>
+            <form id="customer-form" onsubmit="saveCustomer(event)">
+                <input type="hidden" id="customer-id">
+                <div class="modal-body">
+                    <div class="form-grid mb-sm">
+                        <div class="form-group">
+                            <label for="cust-name" class="required-label">Customer Name</label>
+                            <input type="text" id="cust-name" class="form-control" required placeholder="e.g. Rajesh Kumar">
+                        </div>
+                        <div class="form-group">
+                            <label for="cust-business" class="required-label">Business Name</label>
+                            <input type="text" id="cust-business" class="form-control" required placeholder="e.g. RK Distributors">
+                        </div>
+                    </div>
+                    <div class="form-grid mb-sm">
+                        <div class="form-group">
+                            <label for="cust-phone" class="required-label">Mobile Number</label>
+                            <input type="tel" id="cust-phone" class="form-control" required placeholder="10-digit number">
+                        </div>
+                        <div class="form-group">
+                            <label for="cust-email" class="required-label">Email Address</label>
+                            <input type="email" id="cust-email" class="form-control" required placeholder="name@business.com">
+                        </div>
+                    </div>
+                    <div class="form-grid mb-sm">
+                        <div class="form-group">
+                            <label for="cust-gst">GST Number (Optional)</label>
+                            <input type="text" id="cust-gst" class="form-control" placeholder="22AAAAA0000A1Z5">
+                        </div>
+                        <div class="form-group">
+                            <label for="cust-type" class="required-label">Customer Type</label>
+                            <select id="cust-type" class="form-control" required>
+                                <option value="Retail">Retail</option>
+                                <option value="Wholesale">Wholesale</option>
+                                <option value="Distributor">Distributor</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-grid mb-sm">
+                        <div class="form-group">
+                            <label for="cust-status" class="required-label">Status</label>
+                            <select id="cust-status" class="form-control" required>
+                                <option value="Lead">Lead</option>
+                                <option value="Active" selected>Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="cust-followup" class="required-label">Next Follow-up Date</label>
+                            <input type="date" id="cust-followup" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group mb-sm">
+                        <label for="cust-address" class="required-label">Business Address</label>
+                        <textarea id="cust-address" class="form-control h-xs" required placeholder="Full shipping address..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="cust-notes">Additional Notes</label>
+                        <textarea id="cust-notes" class="form-control h-xs" placeholder="Add specific preferences or details here..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeCustomerModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Customer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- CUSTOMER DETAILS & FOLLOW-UP VIEW MODAL -->
+    <div id="cust-details-modal" class="modal-overlay hidden">
+        <div class="modal-content modal-lg">
+            <div class="modal-header border-bottom">
+                <h3>Customer CRM File & History</h3>
+                <button class="close-btn" onclick="closeCustDetailsModal()">&times;</button>
+            </div>
+            <div class="modal-body custom-scroll">
+                <div class="details-grid mb-md">
+                    <div class="info-block">
+                        <span class="label">Customer Contact</span>
+                        <h4 id="det-cust-name">-</h4>
+                        <p id="det-cust-meta" class="text-secondary">-</p>
+                    </div>
+                    <div class="info-block">
+                        <span class="label">Business Details</span>
+                        <h4 id="det-cust-business">-</h4>
+                        <p id="det-cust-gst" class="text-secondary">GST: -</p>
+                    </div>
+                    <div class="info-block">
+                        <span class="label">Segment & Status</span>
+                        <div><span class="badge" id="det-cust-type">-</span></div>
+                        <div class="mt-xs"><span class="badge" id="det-cust-status">-</span></div>
+                    </div>
+                    <div class="info-block">
+                        <span class="label">Next Actions</span>
+                        <p>Follow-up scheduled: <strong id="det-cust-followup">-</strong></p>
+                    </div>
+                </div>
+
+                <div class="details-divider mb-md"></div>
+
+                <div class="crm-split-panel">
+                    <!-- LEFT PANEL: FOLLOW-UP LOGS -->
+                    <div class="crm-logs-section">
+                        <h4>CRM Follow-up Notes & Interactions</h4>
+                        <div class="followup-timeline mt-sm" id="timeline-container">
+                            <!-- Dynamically loaded timeline elements -->
+                        </div>
+                    </div>
+                    
+                    <!-- RIGHT PANEL: APPEND NEW NOTE -->
+                    <div class="crm-append-section">
+                        <h4>Log New Interaction / Follow-up Note</h4>
+                        <form id="followup-form" onsubmit="addFollowupNote(event)">
+                            <div class="form-group mb-sm mt-sm">
+                                <label for="new-followup-date" class="required-label">Updated Next Follow-up Date</label>
+                                <input type="date" id="new-followup-date" class="form-control" required>
+                            </div>
+                            <div class="form-group mb-md">
+                                <label for="new-followup-text" class="required-label">Interaction Notes</label>
+                                <textarea id="new-followup-text" class="form-control h-sm" required placeholder="What was discussed with the client? Next steps..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Log Follow-up Note</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- PRODUCT ADD/EDIT MODAL -->
+    <div id="product-modal" class="modal-overlay hidden">
+        <div class="modal-content modal-md">
+            <div class="modal-header">
+                <h3 id="product-modal-title">Add Product</h3>
+                <button class="close-btn" onclick="closeProductModal()">&times;</button>
+            </div>
+            <form id="product-form" onsubmit="saveProduct(event)">
+                <input type="hidden" id="product-id">
+                <div class="modal-body">
+                    <div class="form-group mb-sm">
+                        <label for="prod-name" class="required-label">Product Name</label>
+                        <input type="text" id="prod-name" class="form-control" required placeholder="e.g. Premium Basmati Rice 5kg">
+                    </div>
+                    <div class="form-grid mb-sm">
+                        <div class="form-group">
+                            <label for="prod-sku" class="required-label">SKU / Code</label>
+                            <input type="text" id="prod-sku" class="form-control" required placeholder="e.g. BR-BAS-PR5">
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-category" class="required-label">Category</label>
+                            <input type="text" id="prod-category" class="form-control" required placeholder="e.g. Grains">
+                        </div>
+                    </div>
+                    <div class="form-grid mb-sm">
+                        <div class="form-group">
+                            <label for="prod-price" class="required-label">Unit Price (₹)</label>
+                            <input type="number" step="0.01" id="prod-price" class="form-control" required placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-stock" class="required-label">Initial Stock Level</label>
+                            <input type="number" id="prod-stock" class="form-control" required placeholder="0">
+                        </div>
+                    </div>
+                    <div class="form-grid mb-sm">
+                        <div class="form-group">
+                            <label for="prod-alert-qty" class="required-label">Minimum Stock Alert Qty</label>
+                            <input type="number" id="prod-alert-qty" class="form-control" required placeholder="e.g. 10">
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-location" class="required-label">Warehouse Location</label>
+                            <input type="text" id="prod-location" class="form-control" required placeholder="e.g. Aisle 4, Shelf B">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeProductModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- MANUAL STOCK ADJUSTMENT MODAL -->
+    <div id="stock-adjustment-modal" class="modal-overlay hidden">
+        <div class="modal-content modal-sm">
+            <div class="modal-header">
+                <h3>Adjust Inventory Stock</h3>
+                <button class="close-btn" onclick="closeStockAdjustmentModal()">&times;</button>
+            </div>
+            <form id="stock-adjustment-form" onsubmit="saveStockAdjustment(event)">
+                <input type="hidden" id="adjust-product-id">
+                <div class="modal-body">
+                    <p class="mb-sm">Adjust stock levels manually for <strong id="adjust-prod-display">Product</strong>.</p>
+                    <div class="form-group mb-sm">
+                        <label for="adjust-qty" class="required-label">Quantity Changed</label>
+                        <input type="number" id="adjust-qty" class="form-control" required placeholder="e.g. 50 or -20">
+                        <small class="text-secondary">Use positive numbers for restock (IN), negative numbers for reductions (OUT).</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="adjust-reason" class="required-label">Reason for adjustment</label>
+                        <select id="adjust-reason" class="form-control" required>
+                            <option value="Restock / Purchase Inward">Restock / Purchase Inward</option>
+                            <option value="Physical Count Reconciliation">Physical Count Reconciliation</option>
+                            <option value="Damaged Goods Write-off">Damaged Goods Write-off</option>
+                            <option value="Returned Goods">Returned Goods</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeStockAdjustmentModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Apply Adjustment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- VIEW CHALLAN DETAIL MODAL -->
+    <div id="challan-detail-modal" class="modal-overlay hidden">
+        <div class="modal-content modal-md">
+            <div class="modal-header border-bottom">
+                <h3>Sales Challan Details</h3>
+                <button class="close-btn" onclick="closeChallanDetailModal()">&times;</button>
+            </div>
+            <div class="modal-body custom-scroll" id="challan-detail-body">
+                <!-- Loaded dynamically -->
+            </div>
+            <div class="modal-footer border-top gap-md" id="challan-detail-footer">
+                <!-- Dynamically configured actions -->
+            </div>
+        </div>
+    </div>
+
+
+    <!-- APPLICATION NOTIFICATIONS DIALOG -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- MAIN CONTROLLER JS -->
+    <script src="app.js"></script>
+</body>
+</html>
